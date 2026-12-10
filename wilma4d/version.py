@@ -1,0 +1,2 @@
+VERSION = (0, 7, 0)
+VERSION_STR = "0.7.1"

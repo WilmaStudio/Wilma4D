@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "wilma4d"
+version = "0.7.1"
+name = "Wilma4D"
+tagline = "Cinema 4D style MoGraph tools for Blender"
+maintainer = "Wilma Studio"
+website = "https://wilmastudio.co"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Wilma Studio"]
