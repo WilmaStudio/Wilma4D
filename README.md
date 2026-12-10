@@ -105,14 +105,10 @@ Edit `wilma4d/palette.py` and run `python wilma4d/tools/make_icons.py` to regene
 ```
 wilma4d/   the add-on (Blender extension: blender_manifest.toml at its root)
 tests/     offline test-suite, no Blender required
-tools/     build / publish helpers
 ```
 
 ```bash
 python tests/run_all.py       # field maths, blend modes, deformers, effectors, grid, lathe, loft, camera weights, UI
-tools/build_zip.sh            # -> dist/wilma4d-<version>.zip
-tools/publish.sh              # push + GitHub release with the zip (needs GITHUB_TOKEN)
-tools/reset_and_publish.sh    # DESTRUCTIVE: wipe the repo (history, tags, releases) and publish fresh
 ```
 
 The tests execute the generated node graphs with a small interpreter and compare against analytic results
