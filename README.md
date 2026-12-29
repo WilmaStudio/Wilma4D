@@ -7,7 +7,7 @@
 **Cinema 4D style procedural tools for Blender** — Cloner, Effectors, layered Fields, Deformers, Generators and
 Camera Morph, built on Geometry Nodes so they stay light on heavy scenes.
 
-By [Wilma Studio](https://wilmastudio.co) · License: GPL-3.0-or-later · Current version: **0.7.1**
+By [Wilma Studio](https://wilmastudio.co) · License: GPL-3.0-or-later · Current version: **0.11.0**
 
 > Blender 4.2 LTS or newer. The add-on adapts to Blender 5.x (menu sockets, modifier inputs moved to RNA in 5.2).
 
@@ -44,8 +44,10 @@ Linear · Radial · Grid · Honeycomb · Object · Curve · Surface · Volume. S
 align to path/normal, scale. Each Cloner lives in its own collection.
 
 ### Effectors
-Plain · Random · Step · Delay · Wave · Target · Push Apart. Position / rotation / scale, uniform scale option.
-*Delay* is a time stagger (not a physical spring). *Push Apart* pushes each clone away from its nearest neighbour of a
+Plain · Random · Step · Delay · Wave · Target · Push Apart. Position / rotation / scale, uniform scale option. Every
+effector shows a one-line explanation in its panel.
+*Delay* makes clones start one after another: drag *Progress* (0 → 1) to see it, set *Spread* and *Order*, or tick
+*Use Timeline* to play it from *Start Frame* over *Duration* frames. It is a stagger, not a physical spring. *Push Apart* pushes each clone away from its nearest neighbour of a
 second random group — stack two with different seeds for complete coverage.
 
 ### Fields (layered, like Cinema 4D)
@@ -60,8 +62,14 @@ Random · Torus · Sound · Shader.
 * The viewport draws the **real field shape** (e.g. the torus with its tube radius) plus the full-strength inner shape.
 
 ### Deformers
-Bend · Twist · Taper · Bulge · Shear · Squash · Wave · Displacer · Spherify · **Spline Wrap**. Controlled by an Empty (move / rotate /
-scale it), the field list and an optional vertex-group *Weight Map*. The viewport shows the Empty's box **through the
+Bend · Twist · Taper · Bulge · Shear · Resize · Wave · Displacer · Spherify · **Spline Wrap**. Each deformer is controlled by
+an Empty (move / rotate / scale it), a box, the field list and an optional vertex-group *Weight Map*.
+* **Box:** *Size* is X (width) · Y (depth) · Z (height, the axis the deformation runs along); it is created to fit your
+  object. *Mode*: **Limited** (clamped along Z), **Within Box** (only points inside the box are deformed) or **Unlimited**.
+* **Resize** scales X / Y / Z independently (use it for squash and stretch).
+* **Bend** and **Shear** have a *Direction*, **Wave** a *Wavelength*, **Spherify** a *Radius*.
+* **Deformer Group:** select several objects, then *Add Deformer*. They are gathered (hidden originals in an *Objects*
+  collection, *Add Selected* adds more) and deformed together by one stack, so everything inside the box is affected. The viewport shows the Empty's box **through the
 actual deformation** so you can see how much it bends.
 
 **Spline Wrap** bends a mesh along a curve like the Cinema 4D deformer: *Spline*, *Axis*, *Size*, *Fit Spline* (stretch over the
@@ -78,6 +86,15 @@ mesh and a curve, then **Deformer → Spline Wrap**. Its viewport preview is the
   smooth shading. A curve input uses its height (Y) along its own length (taper curve = scale, twist curve = progress 0..1).
 * **Atom Array** — spheres on vertices + cylinders on edges; optional custom atom object sized only by *Atom Radius*.
 * **Text** — 3D text whose letters stay separate instances, so Effectors can animate them.
+* **Fracture** — works on a **collection**. *Add Fracture* creates a *Fracture* collection with a *Pieces* sub-collection:
+  every object inside is one piece that pivots around **its own origin** (the top-level object), so Effectors — and the
+  Fields on them — can move, rotate and scale the objects. *Add Selected* moves and hides the selected objects in;
+  *Hide Originals* hides objects you dragged in yourself. *A piece is*: **Objects** (default), **Islands** or **Faces**
+  (break every object further). Put the objects directly in *Pieces* (not in a sub-collection).
+* **Voronoi Fracture** — works on a **collection** too: every closed mesh inside *Sources* is cut into **solid shards**
+  with inner faces. Options: seed points (volume / surface / vertices of an object), pieces per object, seed, gap, accuracy,
+  inner material. The shards of all sources are movable pieces for Effectors and Fields. *Auto Update* rebuilds shortly
+  after a change (turn it off for heavy scenes), *Update* does it by hand. Sources must be closed meshes.
 
 ### Camera Morph
 * Any number of cameras in a list (add / remove / reorder).
@@ -87,14 +104,22 @@ mesh and a curve, then **Deformer → Spline Wrap**. Its viewport preview is the
 * Animate **Blend** (0 = first camera … last = last camera), then **Bake Output Camera** for an independent keyframed
   camera without drivers.
 
+## Removing a tool / going back
+
+Nothing is one-way. *Remove and Restore* (in the Cloner, Generator and Camera Morph panels) deletes the objects Wilma4D
+created and puts your objects back: visible again and in their original collections. The **X** of a modifier box
+removes the modifier together with its Empties and helper collections, and **About → Remove ALL Wilma4D** cleans the
+whole file (with a confirmation).
+
 ## Colours
 
 Cloner green · Effector purple · Field orange · Deformer blue · Generator teal · Camera red.
 Edit `wilma4d/palette.py` and run `python wilma4d/tools/make_icons.py` to regenerate the icons.
 
-## Limitations (v0.7.1)
+## Limitations (v0.11.0)
 
 * Deformers work on meshes/curves, not directly on instances (use *Realize Instances* first).
+* *Voronoi Fracture* uses Blender's bmesh bisect: keep the number of shards moderate (tens to a few hundred in total) and use closed meshes.
 * *Displacer* preview in the viewport uses Blender's noise, close to but not identical with the node noise.
 * Camera Morph rotation uses constraint blending; *Smooth* mode eases rotation per segment.
 * *Very Smooth* paths do not touch the middle cameras (that is what a B-spline does).
@@ -112,7 +137,7 @@ python tests/run_all.py       # field maths, blend modes, deformers, effectors, 
 ```
 
 The tests execute the generated node graphs with a small interpreter and compare against analytic results
-(about 840 numeric checks), and draw every panel with a fake UI. They cannot replace trying the add-on in Blender —
+(about 2000 numeric checks, plus checks of the restore and collection logic on a fake scene), and draw every panel with a fake UI. They cannot replace trying the add-on in Blender —
 please open an issue with the Blender version and the message from the Info bar if something misbehaves.
 
 ## فارسی (خلاصه)
