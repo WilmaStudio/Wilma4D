@@ -7,7 +7,11 @@
 **Cinema 4D style procedural tools for Blender** — Cloner, Effectors, layered Fields, Deformers, Generators and
 Camera Morph, built on Geometry Nodes so they stay light on heavy scenes.
 
-By [Wilma Studio](https://wilmastudio.co) · License: GPL-3.0-or-later · Current version: **0.11.0**
+[![Tests](https://github.com/WilmaStudio/Wilma4D/actions/workflows/tests.yml/badge.svg)](https://github.com/WilmaStudio/Wilma4D/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/WilmaStudio/Wilma4D)](https://github.com/WilmaStudio/Wilma4D/releases)
+![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
+
+By [Wilma Studio](https://wilmastudio.co) · License: GPL-3.0-or-later · Current version: **1.1.0**
 
 > Blender 4.2 LTS or newer. The add-on adapts to Blender 5.x (menu sockets, modifier inputs moved to RNA in 5.2).
 
@@ -116,7 +120,7 @@ whole file (with a confirmation).
 Cloner green · Effector purple · Field orange · Deformer blue · Generator teal · Camera red.
 Edit `wilma4d/palette.py` and run `python wilma4d/tools/make_icons.py` to regenerate the icons.
 
-## Limitations (v0.11.0)
+## Limitations (v1.1.0)
 
 * Deformers work on meshes/curves, not directly on instances (use *Realize Instances* first).
 * *Voronoi Fracture* uses Blender's bmesh bisect: keep the number of shards moderate (tens to a few hundred in total) and use closed meshes.
@@ -147,6 +151,16 @@ Deformer، Generator (Loft، Lathe، Sweep، Atom Array، Text) و Camera Morph.
 است و هیچ handler سنگینی روی فریم ندارد. نصب: فایل zip را از بخش Releases بگیرید و در Preferences ← Get Extensions ←
 Install from Disk نصب کنید؛ پنل در N-panel تب Wilma4D است.
 
+## Reporting problems
+
+Please open an [issue](https://github.com/WilmaStudio/Wilma4D/issues/new/choose) with your **Blender version**, what you did,
+and the message from the Info bar (or a screenshot). That is usually enough to reproduce a problem.
+
+## Releases
+
+Pushing a tag like `v1.1.0` builds the installable zip and attaches it to a GitHub release automatically
+(`.github/workflows/release.yml`).
+
 ## License
 
-GPL-3.0-or-later © 2026 Wilma Studio — full text in [LICENSE](LICENSE).
+GPL-3.0-or-later © 2026 Wilma Studio — see [LICENSE](LICENSE).
